@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O‘qituvchilar uchun Obektivka Ustaxonasi — Raqamli Ustoz</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --line-soft: #e2e8f0;
+    --accent: #0f4c81;
+    --accent-soft: #e6f0fa;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px 14px 48px;
+    font-family: "Times New Roman", Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .brand p {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  button {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  button:hover {
+    background: var(--surface-alt);
+    border-color: #94a3b8;
+  }
+
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  button.primary:hover {
+    background: #0b3961;
+  }
+
+  button.success {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #ffffff;
+  }
+
+  button.success:hover {
+    background: #166534;
+  }
+
+  button.danger-soft {
+    color: #991b1b;
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+
+  button.danger-soft:hover {
+    background: #fee2e2;
+  }
+
+  .status-strip {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12.5px;
+  }
+
+  .save-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-weight: 600;
+  }
+
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .step-btn {
+    text-align: left;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--line-soft);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .step-btn .step-num {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .step-btn .step-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .step-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .step-btn.active .step-num,
+  .step-btn.active .step-title {
+    color: var(--accent);
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    margin-bottom: 18px;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .panel-header h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .panel-header p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 18px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    background: #ffffff;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+  }
+
+  .photo-box {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    background: var(--surface-alt);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .photo-frame {
+    width: 90px;
+    height: 120px;
+    border: 1px solid var(--ink);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dynamic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item-card {
+    border: 1px solid var(--line-soft);
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .item-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: 170px 1fr auto;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .rel-grid {
+    display: grid;
+    grid-template-columns: 150px 1.2fr 1.1fr 1.3fr 1.1fr auto;
+    gap: 8px;
+    align-items: start;
+  }
+
+  .warnings-box {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--warn-bg);
+    border: 1px solid #fcd34d;
+    color: var(--warn);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12.5px;
+  }
+
+  .warnings-box ul {
+    margin: 4px 0 0 18px;
+    padding: 0;
+  }
+
+  .step-footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Preview A4 pages */
+  .preview-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    color: #000000;
+    padding: 15mm 10mm 10mm 20mm; /* top 1.5cm, right 1cm, bottom 1cm, left 2cm */
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    border: 1px solid #d1d5db;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.12;
+  }
+
+  .doc-heading {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: 700;
+    margin: 0 0 2px;
+    text-transform: uppercase;
+  }
+
+  .doc-fio {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .doc-top-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .doc-top-left {
+    flex: 1;
+  }
+
+  .doc-photo-slot {
+    width: 32mm;
+    height: 40mm;
+    border: 1px solid #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 8.5pt;
+    line-height: 1.2;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .doc-photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .doc-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 14px;
+    margin-top: 4px;
+  }
+
+  .doc-label {
+    font-weight: 700;
+    font-size: 10.5pt;
+  }
+
+  .doc-val {
+    font-weight: 400;
+    font-size: 10.5pt;
+    margin-bottom: 3px;
+  }
+
+  .doc-section-title {
+    text-align: center;
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 8px 0 5px;
+    text-transform: uppercase;
+  }
+
+  .doc-work-line {
+    font-size: 10.5pt;
+    margin-bottom: 2.5px;
+  }
+
+  .rel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 9.5pt;
+  }
+
+  .rel-table th,
+  .rel-table td {
+    border: 1px solid #000000;
+    padding: 4px 5px;
+    vertical-align: middle;
+    line-height: 1.15;
+  }
+
+  .rel-table th {
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 900px) {
+    .stepper {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .form-grid,
+    .rel-grid,
+    .work-row {
+      grid-template-columns: 1fr;
+    }
+    .a4-page {
+      width: 100%;
+      min-height: auto;
+      padding: 16px;
+    }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 15mm 10mm 10mm 20mm;
+  }
+
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: auto !important;
+      height: auto !important;
+    }
+    .app-shell > header,
+    .status-strip,
+    .stepper,
+    #editorArea,
+    .preview-toolbar {
+      display: none !important;
+    }
+    .panel {
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+    }
+    .preview-wrapper {
+      display: block !important;
+      gap: 0 !important;
+    }
+    .a4-page {
+      width: 100% !important;
+      min-height: auto !important;
+      height: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    .a4-page:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>O‘qituvchilar uchun Obektivka Ustaxonasi</h1>
+      <p>Qoralamani brauzerda saqlash, tekshirish va rasmiy .doc formatiga chiqarish — Raqamli Ustoz</p>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="sampleBtn">O‘qituvchi namunasi</button>
+      <button type="button" id="exportJsonBtn">Qoralama (.json)</button>
+      <button type="button" id="importJsonTrigger">Qoralama yuklash</button>
+      <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden">
+      <button type="button" class="success" id="exportDocBtn">Yuklab olish (.doc)</button>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <div>
+      <span class="save-pill" id="saveStatus">Saqlangan (mahalliy brauzer)</span>
+      <span style="margin-left: 8px; color: var(--muted);">Ma’lumotlar tashqi serverga yuborilmaydi.</span>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <button type="button" id="toggleViewBtn">Ko‘rinish: Tahrirlash / A4 Ko‘rish</button>
+      <button type="button" class="danger-soft" id="resetBtn">Tozalash</button>
+    </div>
+  </div>
+
+  <div id="editorArea">
+    <nav class="stepper" aria-label="Bo‘limlar">
+      <button type="button" class="step-btn active" data-step="0">
+        <span class="step-num">1-qadam</span>
+        <span class="step-title">Shaxsiy ma’lumot va rasm</span>
+      </button>
+      <button type="button" class="step-btn" data-step="1">
+        <span class="step-num">2-qadam</span>
+        <span class="step-title">Ta’lim, til va mukofot</span>
+      </button>
+      <button type="button" class="step-btn" data-step="2">
+        <span class="step-num">3-qadam</span>
+        <span class="step-title">Mehnat faoliyati</span>
+      </button>
+      <button type="button" class="step-btn" data-step="3">
+        <span class="step-num">4-qadam</span>
+        <span class="step-title">Yaqin qarindoshlar</span>
+      </button>
+    </nav>
+
+    <!-- STEP 0 -->
+    <section class="panel step-panel" data-step-panel="0">
+      <div class="panel-header">
+        <div>
+          <h2>1-qadam. Shaxsiy ma’lumotlar va rasm</h2>
+          <p>Pasport ma’lumotlari va hozirgi lavozimga tayinlangan sanani kiriting.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fio">Familiyasi, ismi, otasining ismi (F.I.Sh.)</label>
+          <input type="text" id="fio" placeholder="Masalan: Karimov Azizbek Rustamovich">
+        </div>
+        <div class="field">
+          <label for="birthDate">Tug‘ilgan sanasi</label>
+          <input type="text" id="birthDate" placeholder="Masalan: 15.05.1988">
+        </div>
+        <div class="field">
+          <label for="birthPlace">Tug‘ilgan joyi</label>
+          <input type="text" id="birthPlace" placeholder="Masalan: Surxondaryo viloyati, Oltinsoy tumani">
+        </div>
+        <div class="field">
+          <label for="nationality">Millati</label>
+          <input type="text" id="nationality" placeholder="Masalan: o‘zbek">
+        </div>
+        <div class="field">
+          <label for="party">Partiyaviyligi</label>
+          <input type="text" id="party" placeholder="Masalan: yo‘q">
+        </div>
+        <div class="field">
+          <label for="appointedDate">Hozirgi lavozimga tayinlangan sana</label>
+          <input type="text" id="appointedDate" placeholder="Masalan: 2022 yil 1 sentyabrdan:">
+        </div>
+        <div class="field full">
+          <label for="currentPosition">Hozirgi to‘liq lavozimi va muassasa nomi</label>
+          <input type="text" id="currentPosition" placeholder="Masalan: Surxondaryo viloyati Oltinsoy tumanidagi 9-sonli umumiy o‘rta ta’lim maktabining informatika fani o‘qituvchisi">
+        </div>
+        <div class="field full">
+          <label>Fotosurat (3×4 sm, ixtiyoriy — qoralamada saqlanadi)</label>
+          <div class="photo-box">
+            <div class="photo-frame" id="photoPreviewBox">3×4 rasm</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+              <div style="display: flex; gap: 8px;">
+                <button type="button" id="removePhotoBtn">Rasmni olib tashlash</button>
+              </div>
+              <span style="font-family: 'Segoe UI', sans-serif; font-size: 12px; color: var(--muted);">
+                JPG yoki PNG rasm yuklansa, A4 ko‘rinish va .doc hujjatga qo‘shiladi.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span style="font-size: 12.5px; color: var(--muted);">Kiritilgan ma’lumotlar avtomatik saqlanadi.</span>
+        <button type="button" class="primary next-step-btn">Keyingi qadam →</button>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="panel step-panel hidden" data-step-panel="1">
+      <div class="panel-header">
+        <div>
+          <h2>2-qadam. Ta’lim, til, mukofot va saylanadigan organlar</h2>
+          <p>Diplom, mutaxassislik hamda qo‘shimcha ma’lumotlarni kiriting.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="educationLevel">Ma’lumoti</label>
+          <input type="text" id="educationLevel" placeholder="Masalan: oliy">
+        </div>
+        <div class="field">
+          <label for="specialty">Ma’lumoti bo‘yicha mutaxassisligi</label>
+          <input type="text" id="specialty" placeholder="Masalan: informatika va axborot texnologiyalari o‘qituvchisi">
+        </div>
+        <div class="field full">
+          <label for="graduated">Tamomlagan (yili, oliy o‘quv yurti nomi, ta’lim shakli)</label>
+          <input type="text" id="graduated" placeholder="Masalan: 2011 y. Termiz davlat universiteti (kunduzgi)">
+        </div>
+        <div class="field">
+          <label for="degree">Ilmiy darajasi</label>
+          <input type="text" id="degree" placeholder="Masalan: yo‘q">
+        </div>
+        <div class="field">
+          <label for="academicTitle">Ilmiy unvoni</label>
+          <input type="text" id="academicTitle" placeholder="Masalan: yo‘q">
+        </div>
+        <div class="field">
+          <label for="languages">Qaysi chet tillarini biladi</label>
+          <input type="text" id="languages" placeholder="Masalan: rus tili, ingliz tili (boshlang‘ich)">
+        </div>
+        <div class="field">
+          <label for="awards">Davlat mukofotlari bilan taqdirlanganmi (qanaqa)</label>
+          <input type="text" id="awards" placeholder="Masalan: yo‘q">
+        </div>
+        <div class="field full">
+          <label for="deputy">Xalq deputatlari, respublika, viloyat, shahar va tuman Kengashi deputatimi yoki boshqa saylanadigan organlarning a’zosimi (to‘liq ko‘rsatilishi lozim)</label>
+          <input type="text" id="deputy" placeholder="Masalan: yo‘q">
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="prev-step-btn">← Orqaga</button>
+        <button type="button" class="primary next-step-btn">Keyingi qadam →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel step-panel hidden" data-step-panel="2">
+      <div class="panel-header">
+        <div>
+          <h2>3-qadam. Mehnat faoliyati</h2>
+          <p>O‘qish va ish faoliyatini yillar ketma-ketligida kiriting. Oxirgi satrda «h.v.» (hozirgi vaqtgacha) ko‘rsatilishi mumkin.</p>
+        </div>
+        <button type="button" class="primary" id="addWorkBtn">+ Ish joyi qo‘shish</button>
+      </div>
+
+      <div id="workList" class="dynamic-list"></div>
+
+      <div class="step-footer">
+        <button type="button" class="prev-step-btn">← Orqaga</button>
+        <button type="button" class="primary next-step-btn">Keyingi qadam →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="panel step-panel hidden" data-step-panel="3">
+      <div class="panel-header">
+        <div>
+          <h2>4-qadam. Yaqin qarindoshlar haqida ma’lumot</h2>
+          <p>Ota-ona, turmush o‘rtog‘i, farzandlar, aka-uka/opa-singillar hamda qaynota-qaynonani kiriting.</p>
+        </div>
+        <button type="button" class="primary" id="addRelBtn">+ Qarindosh qo‘shish</button>
+      </div>
+
+      <div id="relList" class="dynamic-list"></div>
+
+      <div class="step-footer">
+        <button type="button" class="prev-step-btn">← Orqaga</button>
+        <button type="button" class="success" id="finishDocBtn">.DOC faylni yuklab olish</button>
+      </div>
+    </section>
+
+    <div id="warningsContainer" class="warnings-box hidden"></div>
+  </div>
+
+  <!-- A4 LIVE PREVIEW -->
+  <section class="panel">
+    <div class="panel-header preview-toolbar">
+      <div>
+        <h2>A4 Ko‘rinish (2 bet — rasmiy hoshiyalar bilan)</h2>
+        <p>Yuqori 1,5 sm, pastki 1 sm, o‘ng 1 sm, chap 2 sm; Times New Roman</p>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" onclick="window.print()">Chop etish (Ctrl+P)</button>
+        <button type="button" class="success" id="exportDocBtn2">Yuklab olish (.doc)</button>
+      </div>
+    </div>
+
+    <div class="preview-wrapper" id="a4Preview"></div>
+  </section>
+</div>
+
+<script>
+const STORAGE_KEY = "raqamli_ustoz_obektivka_draft_v1";
+
+const DEFAULT_DATA = {
+  fio: "",
+  birthDate: "",
+  birthPlace: "",
+  nationality: "o‘zbek",
+  party: "yo‘q",
+  appointedDate: "",
+  currentPosition: "",
+  photoDataUrl: "",
+  educationLevel: "oliy",
+  specialty: "",
+  graduated: "",
+  degree: "yo‘q",
+  academicTitle: "yo‘q",
+  languages: "",
+  awards: "yo‘q",
+  deputy: "yo‘q",
+  workHistory: [
+    { period: "", place: "" }
+  ],
+  relatives: [
+    { relation: "Otasi", fio: "", birthInfo: "", workPlace: "", address: "" },
+    { relation: "Onasi", fio: "", birthInfo: "", workPlace: "", address: "" }
+  ]
+};
+
+const TEACHER_SAMPLE = {
+  fio: "Karimov Azizbek Rustamovich",
+  birthDate: "15.05.1988",
+  birthPlace: "Surxondaryo viloyati, Oltinsoy tumani",
+  nationality: "o‘zbek",
+  party: "yo‘q",
+  appointedDate: "2022 yil 1 sentyabrdan:",
+  currentPosition: "Surxondaryo viloyati Oltinsoy tumanidagi 9-sonli umumiy o‘rta ta’lim maktabining informatika fani o‘qituvchisi",
+  photoDataUrl: "",
+  educationLevel: "oliy",
+  specialty: "informatika va axborot texnologiyalari o‘qituvchisi",
+  graduated: "2011 y. Termiz davlat universiteti (kunduzgi)",
+  degree: "yo‘q",
+  academicTitle: "yo‘q",
+  languages: "rus tili, ingliz tili (boshlang‘ich)",
+  awards: "yo‘q",
+  deputy: "yo‘q",
+  workHistory: [
+    { period: "2007–2011 yy.", place: "Termiz davlat universiteti talabasi" },
+    { period: "2011–2018 yy.", place: "Surxondaryo viloyati Oltinsoy tumanidagi 14-sonli umumiy o‘rta ta’lim maktabi informatika fani o‘qituvchisi" },
+    { period: "2018–2022 yy.", place: "Surxondaryo viloyati Oltinsoy tumanidagi 9-sonli umumiy o‘rta ta’lim maktabi o‘quv ishlari bo‘yicha direktor o‘rinbosari" },
+    { period: "2022 y. – h.v.", place: "Surxondaryo viloyati Oltinsoy tumanidagi 9-sonli umumiy o‘rta ta’lim maktabi informatika fani o‘qituvchisi" }
+  ],
+  relatives: [
+    {
+      relation: "Otasi",
+      fio: "Karimov Rustam Qodirovich",
+      birthInfo: "1960 yil, Surxondaryo viloyati, Oltinsoy tumani",
+      workPlace: "Nafaqada (sobiq o‘qituvchi)",
+      address: "Surxondaryo viloyati, Oltinsoy tumani, Gulobod MFY"
+    },
+    {
+      relation: "Onasi",
+      fio: "Karimova Dilbar Normurodovna",
+      birthInfo: "1963 yil, Surxondaryo viloyati, Oltinsoy tumani",
+      workPlace: "Nafaqada",
+      address: "Surxondaryo viloyati, Oltinsoy tumani, Gulobod MFY"
+    },
+    {
+      relation: "Turmush o‘rtog‘i",
+      fio: "Karimova Madina Tohirovna",
+      birthInfo: "1991 yil, Surxondaryo viloyati, Denov tumani",
+      workPlace: "9-sonli maktab boshlang‘ich sinf o‘qituvchisi",
+      address: "Surxondaryo viloyati, Oltinsoy tumani, Gulobod MFY"
+    }
+  ]
+};
+
+let state = loadInitialState();
+let activeStep = 0;
+let editorVisible = true;
+
+function loadInitialState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_DATA);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(DEFAULT_DATA),
+      ...parsed,
+      workHistory: Array.isArray(parsed.workHistory) && parsed.workHistory.length
+        ? parsed.workHistory
+        : [{ period: "", place: "" }],
+      relatives: Array.isArray(parsed.relatives)
+        ? parsed.relatives
+        : []
+    };
+  } catch {
+    return structuredClone(DEFAULT_DATA);
+  }
+}
+
+function saveDraft() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const el = document.getElementById("saveStatus");
+    const now = new Date().toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    el.textContent = `Saqlandi (${now})`;
+  } catch {
+    document.getElementById("saveStatus").textContent = "Xotira to‘lgan — .json saqlang";
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function syncStaticInputsFromState() {
+  const fields = [
+    "fio", "birthDate", "birthPlace", "nationality", "party",
+    "appointedDate", "currentPosition", "educationLevel", "specialty",
+    "graduated", "degree", "academicTitle", "languages", "awards", "deputy"
+  ];
+  fields.forEach(key => {
+    const input = document.getElementById(key);
+    if (input) input.value = state[key] || "";
+  });
+  renderPhotoBox();
+}
+
+function renderPhotoBox() {
+  const box = document.getElementById("photoPreviewBox");
+  if (state.photoDataUrl) {
+    box.innerHTML = `<img src="${state.photoDataUrl}" alt="Rasm">`;
+  } else {
+    box.innerHTML = `3×4 rasm<br>(tanlanmagan)`;
+  }
+}
+
+function renderWorkList() {
+  const list = document.getElementById("workList");
+  list.innerHTML = "";
+  state.workHistory.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "item-card";
+    card.innerHTML = `
+      <div class="item-card-top">
+        <span>Bosqich #${idx + 1}</span>
+        ${state.workHistory.length > 1 ? `<button type="button" class="danger-soft remove-work-btn" data-idx="${idx}">O‘chirish</button>` : ""}
+      </div>
+      <div class="work-row">
+        <div class="field">
+          <label>Davr (yillar)</label>
+          <input type="text" class="work-period" data-idx="${idx}" value="${escapeHtml(item.period)}" placeholder="2018–2022 yy.">
+        </div>
+        <div class="field">
+          <label>Muassasa / o‘qish joyi va lavozimi</label>
+          <input type="text" class="work-place" data-idx="${idx}" value="${escapeHtml(item.place)}" placeholder="... maktabi informatika fani o‘qituvchisi">
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll(".work-period").forEach(inp => {
+    inp.addEventListener("input", e => {
+      const i = Number(e.target.dataset.idx);
+      state.workHistory[i].period = e.target.value;
+      onDataChanged();
+    });
+  });
+
+  list.querySelectorAll(".work-place").forEach(inp => {
+    inp.addEventListener("input", e => {
+      const i = Number(e.target.dataset.idx);
+      state.workHistory[i].place = e.target.value;
+      onDataChanged();
+    });
+  });
+
+  list.querySelectorAll(".remove-work-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      const i = Number(e.target.dataset.idx);
+      state.workHistory.splice(i, 1);
+      renderWorkList();
+      onDataChanged();
+    });
+  });
+}
+
+function renderRelList() {
+  const list = document.getElementById("relList");
+  list.innerHTML = "";
+  state.relatives.forEach((rel, idx) => {
+    const card = document.createElement("div");
+    card.className = "item-card";
+    card.innerHTML = `
+      <div class="item-card-top">
+        <span>Qarindosh #${idx + 1}</span>
+        <button type="button" class="danger-soft remove-rel-btn" data-idx="${idx}">O‘chirish</button>
+      </div>
+      <div class="rel-grid">
+        <div class="field">
+          <label>Qarindoshligi</label>
+          <input type="text" class="rel-relation" data-idx="${idx}" value="${escapeHtml(rel.relation)}" placeholder="Otasi / Onasi / ...">
+        </div>
+        <div class="field">
+          <label>F.I.Sh.</label>
+          <input type="text" class="rel-fio" data-idx="${idx}" value="${escapeHtml(rel.fio)}" placeholder="Familiya Ism Sharif">
+        </div>
+        <div class="field">
+          <label>Tug‘ilgan yili va joyi</label>
+          <input type="text" class="rel-birth" data-idx="${idx}" value="${escapeHtml(rel.birthInfo)}" placeholder="1965 yil, tuman">
+        </div>
+        <div class="field">
+          <label>Ish joyi va lavozimi</label>
+          <input type="text" class="rel-work" data-idx="${idx}" value="${escapeHtml(rel.workPlace)}" placeholder="Ish joyi / nafaqada">
+        </div>
+        <div class="field">
+          <label>Turar joyi</label>
+          <input type="text" class="rel-addr" data-idx="${idx}" value="${escapeHtml(rel.address)}" placeholder="Viloyat, tuman, MFY">
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  const bindField = (selector, prop) => {
+    list.querySelectorAll(selector).forEach(inp => {
+      inp.addEventListener("input", e => {
+        const i = Number(e.target.dataset.idx);
+        state.relatives[i][prop] = e.target.value;
+        onDataChanged();
+      });
+    });
+  };
+
+  bindField(".rel-relation", "relation");
+  bindField(".rel-fio", "fio");
+  bindField(".rel-birth", "birthInfo");
+  bindField(".rel-work", "workPlace");
+  bindField(".rel-addr", "address");
+
+  list.querySelectorAll(".remove-rel-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      const i = Number(e.target.dataset.idx);
+      state.relatives.splice(i, 1);
+      renderRelList();
+      onDataChanged();
+    });
+  });
+}
+
+function collectWarnings() {
+  const issues = [];
+  if (!state.fio.trim()) issues.push("F.I.Sh. kiritilmagan.");
+  if (!state.currentPosition.trim()) issues.push("Hozirgi lavozim ko‘rsatilmagan.");
+
+  const birthMatch = state.birthDate.match(/\b(19\d\d|20\d\d)\b/);
+  const birthYear = birthMatch ? Number(birthMatch[1]) : null;
+
+  if (birthYear) {
+    state.workHistory.forEach((w, idx) => {
+      const years = [...(w.period || "").matchAll(/\b(19\d\d|20\d\d)\b/g)].map(m => Number(m[1]));
+      if (years.length && years[0] < birthYear + 14) {
+        issues.push(`Mehnat faoliyati #${idx + 1}-bosqich yili (${years[0]}) tug‘ilgan yilga (${birthYear}) nisbatan erta ko‘rinmoqda.`);
+      }
+      if (years.length >= 2 && years[1] < years[0]) {
+        issues.push(`Mehnat faoliyati #${idx + 1}-bosqichda tugash yili (${years[1]}) boshlanish yilidan (${years[0]}) kichik.`);
+      }
+    });
+  }
+
+  return issues;
+}
+
+function renderWarnings() {
+  const box = document.getElementById("warningsContainer");
+  const issues = collectWarnings();
+  if (!issues.length) {
+    box.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+  box.classList.remove("hidden");
+  box.innerHTML = `<strong>Eslatma / tekshiruv:</strong><ul>${issues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
+}
+
+function buildDocumentHtml() {
+  const fio = state.fio.trim() || "[FAMILIYA ISM SHARIF]";
+  const fioUpper = fio.toUpperCase();
+  const photoHtml = state.photoDataUrl
+    ? `<img src="${state.photoDataUrl}" alt="3x4 rasm">`
+    : `3×4 sm<br>fotosurat<br>(oxirgi 3 oyda<br>olingan)`;
+
+  const workLinesHtml = state.workHistory
+    .filter(w => w.period.trim() || w.place.trim())
+    .map(w => {
+      const p = escapeHtml(w.period.trim());
+      const pl = escapeHtml(w.place.trim());
+      return `<div class="doc-work-line"><b>${p}</b>${p && pl ? " — " : ""}${pl}</div>`;
+    }).join("") || `<div class="doc-work-line">[Mehnat faoliyati kiritilmagan]</div>`;
+
+  const relRowsHtml = state.relatives.length
+    ? state.relatives.map(r => `
+      <tr>
+        <td><b>${escapeHtml(r.relation)}</b></td>
+        <td>${escapeHtml(r.fio)}</td>
+        <td>${escapeHtml(r.birthInfo)}</td>
+        <td>${escapeHtml(r.workPlace)}</td>
+        <td>${escapeHtml(r.address)}</td>
+      </tr>
+    `).join("")
+    : `
+      <tr>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+      </tr>
+    `;
+
+  const page1 = `
+    <div class="a4-page">
+      <div class="doc-heading">MA’LUMOTNOMA</div>
+      <div class="doc-fio">${escapeHtml(fioUpper)}</div>
+
+      <div class="doc-top-grid">
+        <div class="doc-top-left">
+          <div class="doc-label">${escapeHtml(state.appointedDate || "[Tayinlangan sana]")}</div>
+          <div class="doc-val"><b>${escapeHtml(state.currentPosition || "[Hozirgi lavozim va muassasa nomi]")}</b></div>
+
+          <div class="doc-two-col">
+            <div>
+              <div class="doc-label">Tug‘ilgan yili:</div>
+              <div class="doc-val">${escapeHtml(state.birthDate || "—")}</div>
+            </div>
+            <div>
+              <div class="doc-label">Tug‘ilgan joyi:</div>
+              <div class="doc-val">${escapeHtml(state.birthPlace || "—")}</div>
+            </div>
+            <div>
+              <div class="doc-label">Millati:</div>
+              <div class="doc-val">${escapeHtml(state.nationality || "—")}</div>
+            </div>
+            <div>
+              <div class="doc-label">Partiyaviyligi:</div>
+              <div class="doc-val">${escapeHtml(state.party || "—")}</div>
+            </div>
+            <div>
+              <div class="doc-label">Ma’lumoti:</div>
+              <div class="doc-val">${escapeHtml(state.educationLevel || "—")}</div>
+            </div>
+            <div>
+              <div class="doc-label">Tamomlagan:</div>
+              <div class="doc-val">${escapeHtml(state.graduated || "—")}</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 3px;">
+            <div class="doc-label">Ma’lumoti bo‘yicha mutaxassisligi:</div>
+            <div class="doc-val">${escapeHtml(state.specialty || "—")}</div>
+          </div>
+
+          <div class="doc-two-col">
+            <div>
+              <div class="doc-label">Ilmiy darajasi:</div>
+              <div class="doc-val">${escapeHtml(state.degree || "—")}</div>
+            </div>
+            <div>
+              <div class="doc-label">Ilmiy unvoni:</div>
+              <div class="doc-val">${escapeHtml(state.academicTitle || "—")}</div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-photo-slot">${photoHtml}</div>
+      </div>
+
+      <div style="margin-top: 4px;">
+        <div class="doc-label">Qaysi chet tillarini biladi:</div>
+        <div class="doc-val">${escapeHtml(state.languages || "—")}</div>
+
+        <div class="doc-label">Davlat mukofotlari bilan taqdirlanganmi (qanaqa):</div>
+        <div class="doc-val">${escapeHtml(state.awards || "—")}</div>
+
+        <div class="doc-label">Xalq deputatlari, respublika, viloyat, shahar va tuman Kengashi deputatimi yoki boshqa saylanadigan organlarning a’zosimi (to‘liq ko‘rsatilishi lozim):</div>
+        <div class="doc-val">${escapeHtml(state.deputy || "—")}</div>
+      </div>
+
+      <div class="doc-section-title">MEHNAT FAOLIYATI</div>
+      <div>${workLinesHtml}</div>
+    </div>
+  `;
+
+  const page2 = `
+    <div class="a4-page">
+      <div style="text-align: center; font-size: 11.5pt; font-weight: 700;">
+        ${escapeHtml(fio)}ning yaqin qarindoshlari haqida
+      </div>
+      <div style="text-align: center; font-size: 11.5pt; font-weight: 700; margin-bottom: 6px;">
+        MA’LUMOT
+      </div>
+
+      <table class="rel-table">
+        <thead>
+          <tr>
+            <th style="width: 14%;">Qarindoshligi</th>
+            <th style="width: 23%;">Familiyasi, ismi va otasining ismi</th>
+            <th style="width: 19%;">Tug‘ilgan yili va joyi</th>
+            <th style="width: 24%;">Ish joyi va lavozimi</th>
+            <th style="width: 20%;">Turar joyi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${relRowsHtml}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  return page1 + page2;
+}
+
+function renderPreview() {
+  document.getElementById("a4Preview").innerHTML = buildDocumentHtml();
+}
+
+function downloadDocFile() {
+  const fio = state.fio.trim() || "[FAMILIYA ISM SHARIF]";
+  const fioUpper = fio.toUpperCase();
+  const photoInner = state.photoDataUrl
+    ? `<img src="${state.photoDataUrl}" width="116" height="146" alt="3x4 rasm" style="width:3.15cm;height:3.95cm;display:block;margin:0 auto;">`
+    : `<span style="font-size:8.5pt;line-height:1.15;">3×4 sm<br>fotosurat<br>(oxirgi 3 oyda<br>olingan)</span>`;
+
+  const workLinesWord = state.workHistory
+    .filter(w => w.period.trim() || w.place.trim())
+    .map(w => {
+      const p = escapeHtml(w.period.trim());
+      const pl = escapeHtml(w.place.trim());
+      return `<p style="margin:0 0 2.5pt 0;font-size:10.5pt;line-height:1.12;"><b>${p}</b>${p && pl ? " — " : ""}${pl}</p>`;
+    }).join("") || `<p style="margin:0;font-size:10.5pt;">[Mehnat faoliyati kiritilmagan]</p>`;
+
+  const relRowsWord = state.relatives.length
+    ? state.relatives.map(r => `
+      <tr>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;font-weight:bold;text-align:center;">${escapeHtml(r.relation)}</td>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;">${escapeHtml(r.fio)}</td>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;text-align:center;">${escapeHtml(r.birthInfo)}</td>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;">${escapeHtml(r.workPlace)}</td>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;">${escapeHtml(r.address)}</td>
+      </tr>
+    `).join("")
+    : `
+      <tr>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;">—</td>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;">—</td>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;">—</td>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;">—</td>
+        <td style="border:1px solid #000;padding:3pt 4pt;font-size:9.5pt;">—</td>
+      </tr>
+    `;
+
+  const wordHtml = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office"
+          xmlns:w="urn:schemas-microsoft-com:office:word"
+          xmlns="http://www.w3.org/TR/REC-html40">
+    <head>
+      <meta charset="utf-8">
+      <title>Obektivka</title>
+      <style>
+        @page {
+          size: A4 portrait;
+          margin: 1.5cm 1.0cm 1.0cm 2.0cm;
+        }
+        body {
+          font-family: "Times New Roman", serif;
+          font-size: 11pt;
+          color: #000000;
+          margin: 0;
+          padding: 0;
+        }
+      </style>
+    </head>
+    <body>
+      <p style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 2pt 0;">MA’LUMOTNOMA</p>
+      <p style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 7pt 0;">${escapeHtml(fioUpper)}</p>
+
+      <table style="width:100%;border-collapse:collapse;">
+        <tr>
+          <td style="vertical-align:top;padding-right:8pt;">
+            <p style="margin:0 0 1pt 0;font-size:10.5pt;font-weight:bold;">${escapeHtml(state.appointedDate || "[Tayinlangan sana]")}</p>
+            <p style="margin:0 0 5pt 0;font-size:10.5pt;font-weight:bold;">${escapeHtml(state.currentPosition || "[Hozirgi lavozim va muassasa nomi]")}</p>
+
+            <table style="width:100%;border-collapse:collapse;">
+              <tr>
+                <td style="width:50%;vertical-align:top;padding:0 6pt 3pt 0;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Tug‘ilgan yili:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.birthDate || "—")}</div>
+                </td>
+                <td style="width:50%;vertical-align:top;padding:0 0 3pt 4pt;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Tug‘ilgan joyi:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.birthPlace || "—")}</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:50%;vertical-align:top;padding:0 6pt 3pt 0;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Millati:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.nationality || "—")}</div>
+                </td>
+                <td style="width:50%;vertical-align:top;padding:0 0 3pt 4pt;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Partiyaviyligi:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.party || "—")}</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:50%;vertical-align:top;padding:0 6pt 3pt 0;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Ma’lumoti:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.educationLevel || "—")}</div>
+                </td>
+                <td style="width:50%;vertical-align:top;padding:0 0 3pt 4pt;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Tamomlagan:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.graduated || "—")}</div>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="vertical-align:top;padding:0 0 3pt 0;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Ma’lumoti bo‘yicha mutaxassisligi:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.specialty || "—")}</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:50%;vertical-align:top;padding:0 6pt 3pt 0;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Ilmiy darajasi:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.degree || "—")}</div>
+                </td>
+                <td style="width:50%;vertical-align:top;padding:0 0 3pt 4pt;">
+                  <div style="font-size:10.5pt;font-weight:bold;">Ilmiy unvoni:</div>
+                  <div style="font-size:10.5pt;">${escapeHtml(state.academicTitle || "—")}</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+          <td style="width:3.4cm;vertical-align:top;padding-top:2pt;">
+            <table style="width:3.2cm;height:4.0cm;border-collapse:collapse;">
+              <tr>
+                <td style="width:3.2cm;height:4.0cm;border:1px solid #000;text-align:center;vertical-align:middle;padding:2pt;">
+                  ${photoInner}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin:4pt 0 1pt 0;font-size:10.5pt;font-weight:bold;">Qaysi chet tillarini biladi:</p>
+      <p style="margin:0 0 3pt 0;font-size:10.5pt;">${escapeHtml(state.languages || "—")}</p>
+
+      <p style="margin:0 0 1pt 0;font-size:10.5pt;font-weight:bold;">Davlat mukofotlari bilan taqdirlanganmi (qanaqa):</p>
+      <p style="margin:0 0 3pt 0;font-size:10.5pt;">${escapeHtml(state.awards || "—")}</p>
+
+      <p style="margin:0 0 1pt 0;font-size:10.5pt;font-weight:bold;">Xalq deputatlari, respublika, viloyat, shahar va tuman Kengashi deputatimi yoki boshqa saylanadigan organlarning a’zosimi (to‘liq ko‘rsatilishi lozim):</p>
+      <p style="margin:0 0 4pt 0;font-size:10.5pt;">${escapeHtml(state.deputy || "—")}</p>
+
+      <p style="text-align:center;font-size:13pt;font-weight:bold;margin:7pt 0 5pt 0;">MEHNAT FAOLIYATI</p>
+      ${workLinesWord}
+
+      <br clear="all" style="page-break-before:always;">
+
+      <p style="text-align:center;font-size:11.5pt;font-weight:bold;margin:0 0 1pt 0;">${escapeHtml(fio)}ning yaqin qarindoshlari haqida</p>
+      <p style="text-align:center;font-size:11.5pt;font-weight:bold;margin:0 0 6pt 0;">MA’LUMOT</p>
+
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="width:14%;border:1px solid #000;padding:4pt;font-size:9.5pt;font-weight:bold;text-align:center;">Qarindoshligi</th>
+            <th style="width:23%;border:1px solid #000;padding:4pt;font-size:9.5pt;font-weight:bold;text-align:center;">Familiyasi, ismi va otasining ismi</th>
+            <th style="width:19%;border:1px solid #000;padding:4pt;font-size:9.5pt;font-weight:bold;text-align:center;">Tug‘ilgan yili va joyi</th>
+            <th style="width:24%;border:1px solid #000;padding:4pt;font-size:9.5pt;font-weight:bold;text-align:center;">Ish joyi va lavozimi</th>
+            <th style="width:20%;border:1px solid #000;padding:4pt;font-size:9.5pt;font-weight:bold;text-align:center;">Turar joyi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${relRowsWord}
+        </tbody>
+      </table>
+    </body>
+    </html>
+  `;
+
+  const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
+  const safeName = (state.fio.trim() || "Obektivka").replace(/[\\/:*?"<>|]+/g, "_");
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${safeName}.doc`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function onDataChanged() {
+  saveDraft();
+  renderWarnings();
+  renderPreview();
+}
+
+function setStep(stepIdx) {
+  activeStep = Math.max(0, Math.min(3, stepIdx));
+  document.querySelectorAll(".step-btn").forEach((btn, idx) => {
+    btn.classList.toggle("active", idx === activeStep);
+  });
+  document.querySelectorAll(".step-panel").forEach((panel, idx) => {
+    panel.classList.toggle("hidden", idx !== activeStep);
+  });
+}
+
+function bindEvents() {
+  const staticKeys = [
+    "fio", "birthDate", "birthPlace", "nationality", "party",
+    "appointedDate", "currentPosition", "educationLevel", "specialty",
+    "graduated", "degree", "academicTitle", "languages", "awards", "deputy"
+  ];
+  staticKeys.forEach(key => {
+    const el = document.getElementById(key);
+    el.addEventListener("input", e => {
+      state[key] = e.target.value;
+      onDataChanged();
+    });
+  });
+
+  document.querySelectorAll(".step-btn").forEach(btn => {
+    btn.addEventListener("click", () => setStep(Number(btn.dataset.step)));
+  });
+
+  document.querySelectorAll(".next-step-btn").forEach(btn => {
+    btn.addEventListener("click", () => setStep(activeStep + 1));
+  });
+
+  document.querySelectorAll(".prev-step-btn").forEach(btn => {
+    btn.addEventListener("click", () => setStep(activeStep - 1));
+  });
+
+  document.getElementById("addWorkBtn").addEventListener("click", () => {
+    state.workHistory.push({ period: "", place: "" });
+    renderWorkList();
+    onDataChanged();
+  });
+
+  document.getElementById("addRelBtn").addEventListener("click", () => {
+    state.relatives.push({ relation: "", fio: "", birthInfo: "", workPlace: "", address: "" });
+    renderRelList();
+    onDataChanged();
+  });
+
+  document.getElementById("photoInput").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 240;
+        canvas.height = 320;
+        const ctx = canvas.getContext("2d");
+        const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        const x = (canvas.width - w) / 2;
+        const y = (canvas.height - h) / 2;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, x, y, w, h);
+        state.photoDataUrl = canvas.toDataURL("image/jpeg", 0.88);
+        renderPhotoBox();
+        onDataChanged();
+      };
+      img.src = String(ev.target.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("removePhotoBtn").addEventListener("click", () => {
+    state.photoDataUrl = "";
+    document.getElementById("photoInput").value = "";
+    renderPhotoBox();
+    onDataChanged();
+  });
+
+  document.getElementById("sampleBtn").addEventListener("click", () => {
+    state = structuredClone(TEACHER_SAMPLE);
+    syncStaticInputsFromState();
+    renderWorkList();
+    renderRelList();
+    onDataChanged();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("Barcha kiritilgan ma’lumotlar va qoralama tozalanadi. Davom etasizmi?")) return;
+    state = structuredClone(DEFAULT_DATA);
+    localStorage.removeItem(STORAGE_KEY);
+    syncStaticInputsFromState();
+    renderWorkList();
+    renderRelList();
+    renderWarnings();
+    renderPreview();
+    document.getElementById("saveStatus").textContent = "Tozalangan";
+  });
+
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const safeName = (state.fio.trim() || "obektivka_qoralama").replace(/[\\/:*?"<>|]+/g, "_");
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${safeName}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  document.getElementById("importJsonTrigger").addEventListener("click", () => {
+    document.getElementById("importJsonInput").click();
+  });
+
+  document.getElementById("importJsonInput").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const imported = JSON.parse(String(ev.target.result || "{}"));
+        state = {
+          ...structuredClone(DEFAULT_DATA),
+          ...imported,
+          workHistory: Array.isArray(imported.workHistory) && imported.workHistory.length
+            ? imported.workHistory
+            : [{ period: "", place: "" }],
+          relatives: Array.isArray(imported.relatives) ? imported.relatives : []
+        };
+        syncStaticInputsFromState();
+        renderWorkList();
+        renderRelList();
+        onDataChanged();
+      } catch {
+        alert("JSON faylni o‘qishda xatolik yuz berdi.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("toggleViewBtn").addEventListener("click", () => {
+    editorVisible = !editorVisible;
+    document.getElementById("editorArea").classList.toggle("hidden", !editorVisible);
+  });
+
+  document.getElementById("exportDocBtn").addEventListener("click", downloadDocFile);
+  document.getElementById("exportDocBtn2").addEventListener("click", downloadDocFile);
+  document.getElementById("finishDocBtn").addEventListener("click", downloadDocFile);
+}
+
+syncStaticInputsFromState();
+renderWorkList();
+renderRelList();
+renderWarnings();
+renderPreview();
+bindEvents();
+</script>
+</body>
+</html>
