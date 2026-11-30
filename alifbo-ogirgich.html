@@ -263,6 +263,17 @@ const modeBtns = document.querySelectorAll('.mode-btn');
 
 let currentMode = 'toNew';
 
+const specialCyrMap = {
+  'Ў': 'Ö', '\u040E': 'Ö',
+  'ў': 'ö', '\u045E': 'ö',
+  'Ғ': 'Ğ', '\u0492': 'Ğ',
+  'ғ': 'ğ', '\u0493': 'ğ',
+  'Ш': 'Ş',
+  'ш': 'ş',
+  'Ч': 'Ç', '\u04B6': 'Ç',
+  'ч': 'ç', '\u04B7': 'ç'
+};
+
 const cyrMap = {
   'А':'A','а':'a','Б':'B','б':'b','В':'V','в':'v','Г':'G','г':'g',
   'Д':'D','д':'d','Е':'E','е':'e','Ё':'Yo','ё':'yo','Ж':'J','ж':'j',
@@ -278,9 +289,10 @@ const cyrMap = {
 
 function convertToNewUzbek(text, onlyCyrillic = false) {
   if (!text) return '';
-  let res = text;
+  let res = text.normalize('NFC');
 
-  res = res.replace(/[А-Яа-яЁёЎўҒғҚқҲҳ]/g, ch => cyrMap[ch] ?? ch);
+  res = res.replace(/[Ўў\u040E\u045EҒғ\u0492\u0493ШшЧч\u04B6\u04B7]/g, ch => specialCyrMap[ch] ?? ch);
+  res = res.replace(/[А-Яа-яЁёҒғҚқҲҳ]/g, ch => cyrMap[ch] ?? ch);
 
   if (!onlyCyrillic) {
     res = res.replace(/O[’'ʻʼ`´]/g, 'Ö').replace(/o[’'ʻʼ`´]/g, 'ö');
