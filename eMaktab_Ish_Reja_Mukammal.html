@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eMaktab Ish Rejasini Avtomatik Tayyorlash</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; color: #1e293b; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+  .card { background: white; padding: 35px 40px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); max-width: 580px; width: 100%; text-align: center; }
+  h1 { color: #0f172a; font-size: 24px; margin-bottom: 10px; }
+  p { color: #64748b; font-size: 15px; margin-bottom: 25px; line-height: 1.5; }
+  .drop-zone { border: 2px dashed #3b82f6; border-radius: 12px; padding: 40px 20px; background: #eff6ff; cursor: pointer; transition: 0.2s; }
+  .drop-zone:hover, .drop-zone.dragover { background: #dbeafe; border-color: #1d4ed8; }
+  .drop-zone span { font-size: 17px; font-weight: 600; color: #1d4ed8; display: block; margin-bottom: 6px; }
+  .drop-zone small { color: #64748b; font-size: 13px; }
+  input[type="file"] { display: none; }
+  .options { margin-top: 20px; text-align: left; background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0; }
+  .options label { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
+  .options label:last-child { margin-bottom: 0; }
+  #status { margin-top: 20px; font-size: 14px; font-weight: 500; color: #059669; min-height: 22px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>eMaktab Ish Rejasi Tayyorlovchi</h1>
+  <p>eMaktab.uz dan yuklab olingan <b>ZIP</b> yoki <b>Excel</b> fayllarni tanlang (bir nechta faylni birdan tanlash mumkin). Dastur avtomatik ramka chizib, pechatga tayyorlab yuklab beradi.</p>
+  
+  <label class="drop-zone" id="dropZone">
+    <span>📂 Fayllarni tanlang yoki shu yerga tashlang</span>
+    <small>LessonPlanning (...).zip yoki .xls / .xlsx fayllar</small>
+    <input type="file" id="fileInput" multiple accept=".zip,.xls,.xlsx">
+  </label>
+
+  <div class="options">
+    <label>
+      <input type="radio" name="mode" value="single" checked>
+      Barcha sinflarni <b>BITTA umumiy Excel</b> faylga jamlash (har bir sinf alohida listda)
+    </label>
+    <label>
+      <input type="radio" name="mode" value="zip">
+      Har bir sinfni alohida fayl qilib <b>ZIP arxivda</b> yuklab olish
+    </label>
+  </div>
+
+  <div id="status"></div>
+</div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const dropZone = document.getElementById('dropZone');
+const statusDiv = document.getElementById('status');
+
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) processFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', (e) => {
+  if (e.target.files.length) processFiles(e.target.files);
+});
+
+async function processFiles(files) {
+  statusDiv.style.color = '#2563eb';
+  statusDiv.textContent = 'Fayllar qayta ishlanmoqda, biroz kuting...';
+  
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  let extractedTables = [];
+
+  for (let file of files) {
+    if (file.name.endsWith('.zip')) {
+      const zip = await JSZip.loadAsync(file);
+      for (let filename of Object.keys(zip.files)) {
+        if (filename.endsWith('.xls') || filename.endsWith('.xlsx')) {
+          const arrayBuffer = await zip.files[filename].async('arraybuffer');
+          const rows = parseExcelBuffer(arrayBuffer);
+          if (rows.length > 0) extractedTables.push({ name: filename, rows });
+        }
+      }
+    } else if (file.name.endsWith('.xls') || file.name.endsWith('.xlsx')) {
+      const arrayBuffer = await file.arrayBuffer();
+      const rows = parseExcelBuffer(arrayBuffer);
+      if (rows.length > 0) extractedTables.push({ name: file.name, rows });
+    }
+  }
+
+  if (extractedTables.length === 0) {
+    statusDiv.style.color = '#dc2626';
+    statusDiv.textContent = 'Xatolik: Fayl ichidan Excel jadval topilmadi!';
+    return;
+  }
+
+  if (mode === 'single') {
+    const workbook = new ExcelJS.Workbook();
+    extractedTables.forEach((item, idx) => {
+      let sinf = (item.rows[0] && item.rows[0][0]) ? String(item.rows[0][0]).replace(/[:\/?*\[\]]/g, '') : `Sinf_${idx+1}`;
+      let fan = (item.rows[1] && item.rows[1][0]) ? String(item.rows[1][0]).replace(/[:\/?*\[\]]/g, '') : '';
+      let sheetName = `${sinf} ${fan}`.trim().substring(0, 30) || `Varoq_${idx+1}`;
+      if (workbook.getWorksheet(sheetName)) sheetName = `${sheetName.substring(0, 26)}_${idx+1}`;
+      buildStyledSheet(workbook, sheetName, item.rows);
+    });
+    const buffer = await workbook.xlsx.writeBuffer();
+    downloadBlob(new Blob([buffer]), 'Tayyor_Barcha_Ish_Rejalar.xlsx');
+  } else {
+    const outZip = new JSZip();
+    for (let idx = 0; idx < extractedTables.length; idx++) {
+      const item = extractedTables[idx];
+      const workbook = new ExcelJS.Workbook();
+      buildStyledSheet(workbook, 'Ish rejasi', item.rows);
+      const buffer = await workbook.xlsx.writeBuffer();
+      let sinf = (item.rows[0] && item.rows[0][0]) ? String(item.rows[0][0]).replace(/[:\/?*\[\]]/g, '-') : `Sinf_${idx+1}`;
+      let fan = (item.rows[1] && item.rows[1][0]) ? String(item.rows[1][0]).replace(/[:\/?*\[\]]/g, '-') : '';
+      let fileName = `${sinf} - ${fan}.xlsx`.trim();
+      outZip.file(fileName, buffer);
+    }
+    const zipBlob = await outZip.generateAsync({ type: 'blob' });
+    downloadBlob(zipBlob, 'Tayyor_Ish_Rejalar.zip');
+  }
+
+  statusDiv.style.color = '#059669';
+  statusDiv.textContent = `✅ Tayyor! Jami ${extractedTables.length} ta ish rejasi avtomatik formatlandi va yuklab olindi.`;
+  fileInput.value = '';
+}
+
+function parseExcelBuffer(buffer) {
+  const wb = XLSX.read(buffer, { type: 'array' });
+  const firstSheet = wb.Sheets[wb.SheetNames[0]];
+  return XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+}
+
+function buildStyledSheet(workbook, sheetName, rows) {
+  const ws = workbook.addWorksheet(sheetName, {
+    pageSetup: {
+      paperSize: 9, // A4
+      orientation: 'portrait',
+      fitToPage: true,
+      fitToWidth: 1,
+      fitToHeight: 0,
+      margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 }
+    }
+  });
+
+  const thinBorder = {
+    top: { style: 'thin', color: { argb: 'FF000000' } },
+    left: { style: 'thin', color: { argb: 'FF000000' } },
+    bottom: { style: 'thin', color: { argb: 'FF000000' } },
+    right: { style: 'thin', color: { argb: 'FF000000' } }
+  };
+
+  let yeniRows = [];
+  
+  // 1-qator (Asl 1 va 2-qatorlar matnini birlashtiramiz)
+  let text1 = String(rows[0] && rows[0][0] ? rows[0][0] : "").trim();
+  let text2 = String(rows[1] && rows[1][0] ? rows[1][0] : "").trim();
+  let combinedRow1 = text1 + (text1 && text2 ? " " : "") + text2;
+  yeniRows.push([combinedRow1]); // 1-qator
+
+  // 2-qator (Asl 4-qatorni olib kelamiz va birlashtiramiz)
+  let text4 = String(rows[3] && rows[3][0] ? rows[3][0] : "").trim();
+  yeniRows.push([text4]); // 2-qator
+
+  // 3-qatordan boshlab qolgan darslar jadvalini qo'shamiz (Asl 6-qatordan oxirigacha)
+  for (let i = 5; i < rows.length; i++) {
+    yeniRows.push(rows[i]);
+  }
+
+  yeniRows.forEach((rowArr, rIdx) => {
+    const rowNumber = rIdx + 1;
+    const row = ws.getRow(rowNumber);
+    const hasContent = rowArr.some(cell => String(cell || '').trim() !== '');
+
+    if (rowNumber === 1 || rowNumber === 2) {
+      // 1 va 2-qatorlar: A dan C gacha birlashtirish, shrift 13, markazda, qalin
+      ws.mergeCells(rowNumber, 1, rowNumber, 3);
+      const cell = ws.getCell(rowNumber, 1);
+      cell.value = String(rowArr[0] || '').trim();
+      cell.font = { name: 'Times New Roman', size: 13, bold: true };
+      cell.alignment = { horizontal: 'center', vertical: 'middle' };
+      row.height = 25;
+    } else if (rowNumber === 3) {
+      // 3-qator (Jadval sarlavhasi: Sana, Mavzu, Uy vazifasi) -> shrift o'lchami 11
+      rowArr.forEach((val, cIdx) => {
+        const cell = row.getCell(cIdx + 1);
+        cell.value = String(val || '').trim();
+        cell.font = { name: 'Times New Roman', size: 11, bold: true };
+        cell.border = thinBorder;
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+        cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+      });
+      row.height = 28;
+    } else if (rowNumber > 3 && hasContent) {
+      // 4-qatordan keyingilari (Asosiy darslar jadvali) -> shrift o'lchami 12
+      rowArr.forEach((val, cIdx) => {
+        const cell = row.getCell(cIdx + 1);
+        cell.value = String(val || '').trim();
+        cell.font = { name: 'Times New Roman', size: 12, bold: false };
+        cell.border = thinBorder;
+        if (cIdx === 0) {
+          cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        } else {
+          cell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: true };
+        }
+      });
+      const mavzu = String(rowArr[1] || '');
+      const vazifa = String(rowArr[2] || '');
+      const linesB = Math.floor(mavzu.length / 42) + 1;
+      const linesC = Math.floor(vazifa.length / 18) + 1;
+      row.height = Math.max(22, Math.max(linesB, linesC) * 18);
+    }
+  });
+
+  ws.getColumn(1).width = 13;
+  ws.getColumn(2).width = 52;
+  ws.getColumn(3).width = 25;
+}
+
+function downloadBlob(blob, filename) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+</script>
+</body>
+</html>
