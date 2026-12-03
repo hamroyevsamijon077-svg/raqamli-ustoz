@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>eMaktab Ish Rejasini Avtomatik Tayyorlash</title>
+<title>eMaktab ish rejasini A4 ga tayyorlash — Raqamli Ustoz</title>
+<meta name="description" content="eMaktab.uz dan yuklangan ish rejani A4 formatga, pereplyot uchun chap tomondan 2,5 sm joy qoldirib, chop etishga tayyorlaydi. Bepul.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
-  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; color: #1e293b; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+  body { padding: 16px; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; color: #1e293b; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
   .card { background: white; padding: 35px 40px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); max-width: 580px; width: 100%; text-align: center; }
   h1 { color: #0f172a; font-size: 24px; margin-bottom: 10px; }
   p { color: #64748b; font-size: 15px; margin-bottom: 25px; line-height: 1.5; }
@@ -20,12 +21,19 @@
   .options { margin-top: 20px; text-align: left; background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0; }
   .options label { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
   .options label:last-child { margin-bottom: 0; }
+  *, *::before, *::after { box-sizing: border-box; }
+  :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .back { display: inline-block; float: left; font-size: 14px; color: #1d4ed8; text-decoration: none; font-weight: 600; margin-bottom: 10px; }
+  .note { clear: both; margin: 18px 0 0; font-size: 13px; color: #64748b; }
+  .note a { color: #1d4ed8; }
+  @media (max-width: 520px) { .card { padding: 22px 16px; } h1 { font-size: 21px; } }
   #status { margin-top: 20px; font-size: 14px; font-weight: 500; color: #059669; min-height: 22px; }
 </style>
 </head>
 <body>
 <div class="card">
-  <h1>eMaktab Ish Rejasi Tayyorlovchi</h1>
+  <a class="back" href="index.html">← Bosh sahifa</a>
+  <h1 style="clear:both">eMaktab Ish Rejasi Tayyorlovchi</h1>
   <p>eMaktab.uz dan yuklab olingan <b>ZIP</b> yoki <b>Excel</b> fayllarni tanlang (bir nechta faylni birdan tanlash mumkin). Dastur avtomatik ramka chizib, pechatga tayyorlab yuklab beradi.</p>
   
   <label class="drop-zone" id="dropZone">
@@ -45,7 +53,8 @@
     </label>
   </div>
 
-  <div id="status"></div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <p class="note">Fayllar faqat shu qurilmaning brauzerida qayta ishlanadi va hech qayerga yuborilmaydi. Yangiliklar: <a href="https://t.me/raqamli_ustoz_uz" target="_blank" rel="noopener">@raqamli_ustoz_uz</a></p>
 </div>
 
 <script>
@@ -64,7 +73,7 @@ fileInput.addEventListener('change', (e) => {
   if (e.target.files.length) processFiles(e.target.files);
 });
 
-async function processFiles(files) {
+async function runProcess(files) {
   statusDiv.style.color = '#2563eb';
   statusDiv.textContent = 'Fayllar qayta ishlanmoqda, biroz kuting...';
   
@@ -72,16 +81,18 @@ async function processFiles(files) {
   let extractedTables = [];
 
   for (let file of files) {
-    if (file.name.endsWith('.zip')) {
+    if (file.name.toLowerCase().endsWith('.zip')) {
       const zip = await JSZip.loadAsync(file);
       for (let filename of Object.keys(zip.files)) {
-        if (filename.endsWith('.xls') || filename.endsWith('.xlsx')) {
+        const lower = filename.toLowerCase();
+        const isJunk = zip.files[filename].dir || filename.startsWith('__MACOSX') || filename.split('/').pop().startsWith('._');
+        if (!isJunk && (lower.endsWith('.xls') || lower.endsWith('.xlsx'))) {
           const arrayBuffer = await zip.files[filename].async('arraybuffer');
           const rows = parseExcelBuffer(arrayBuffer);
           if (rows.length > 0) extractedTables.push({ name: filename, rows });
         }
       }
-    } else if (file.name.endsWith('.xls') || file.name.endsWith('.xlsx')) {
+    } else if (file.name.toLowerCase().endsWith('.xls') || file.name.toLowerCase().endsWith('.xlsx')) {
       const arrayBuffer = await file.arrayBuffer();
       const rows = parseExcelBuffer(arrayBuffer);
       if (rows.length > 0) extractedTables.push({ name: file.name, rows });
@@ -107,6 +118,7 @@ async function processFiles(files) {
     downloadBlob(new Blob([buffer]), 'Tayyor_Barcha_Ish_Rejalar.xlsx');
   } else {
     const outZip = new JSZip();
+    const usedNames = new Set();
     for (let idx = 0; idx < extractedTables.length; idx++) {
       const item = extractedTables[idx];
       const workbook = new ExcelJS.Workbook();
@@ -114,7 +126,10 @@ async function processFiles(files) {
       const buffer = await workbook.xlsx.writeBuffer();
       let sinf = (item.rows[0] && item.rows[0][0]) ? String(item.rows[0][0]).replace(/[:\/?*\[\]]/g, '-') : `Sinf_${idx+1}`;
       let fan = (item.rows[1] && item.rows[1][0]) ? String(item.rows[1][0]).replace(/[:\/?*\[\]]/g, '-') : '';
-      let fileName = `${sinf} - ${fan}.xlsx`.trim();
+      let fileName = `${sinf} - ${fan}`.trim();
+      if (usedNames.has(fileName)) fileName += ` (${idx + 1})`;
+      usedNames.add(fileName);
+      fileName += '.xlsx';
       outZip.file(fileName, buffer);
     }
     const zipBlob = await outZip.generateAsync({ type: 'blob' });
@@ -124,6 +139,23 @@ async function processFiles(files) {
   statusDiv.style.color = '#059669';
   statusDiv.textContent = `✅ Tayyor! Jami ${extractedTables.length} ta ish rejasi avtomatik formatlandi va yuklab olindi.`;
   fileInput.value = '';
+}
+
+async function processFiles(files) {
+  if (typeof JSZip === 'undefined' || typeof XLSX === 'undefined' || typeof ExcelJS === 'undefined') {
+    statusDiv.style.color = '#dc2626';
+    statusDiv.textContent = 'Xatolik: kerakli kutubxonalar yuklanmadi. Internetni tekshirib, sahifani qayta oching.';
+    return;
+  }
+  try {
+    await runProcess(files);
+  } catch (err) {
+    console.error(err);
+    statusDiv.style.color = '#dc2626';
+    statusDiv.textContent = 'Xatolik: fayl oʻqilmadi. Faylni eMaktab.uz dan qayta yuklab olib, yana urinib koʻring.';
+  } finally {
+    fileInput.value = '';
+  }
 }
 
 function parseExcelBuffer(buffer) {
@@ -140,7 +172,7 @@ function buildStyledSheet(workbook, sheetName, rows) {
       fitToPage: true,
       fitToWidth: 1,
       fitToHeight: 0,
-      margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 }
+      margins: { left: 0.98, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 }
     }
   });
 
