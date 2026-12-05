@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raqamli Ustoz — Kompyuter savodxonligi kursi va bepul vositalar</title>
+<title>Raqamli Uztoz — Kompyuter savodxonligi kursi va bepul vositalar</title>
 <meta name="description" content="Kompyuter savodxonligini 0 dan oʻrganing: videodarslar, Word va Excel, ish reja, obyektivka va alifbo oʻgirgich kabi bepul vositalar.">
 <meta name="theme-color" content="#1d4ed8">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Raqamli Ustoz — Kompyuter savodxonligi">
+<meta property="og:title" content="Raqamli Uztoz — Kompyuter savodxonligi">
 <meta property="og:description" content="Kompyuter savodxonligini 0 dan oʻrganing va kundalik hujjat ishlarini tezlashtiruvchi bepul vositalardan foydalaning.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo-icon.png">
 <style>
 :root{--primary:#1d4ed8;--dark:#1e3a8a;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--soft:#eff6ff}
 *{box-sizing:border-box}
@@ -22,8 +22,8 @@ a{color:var(--primary)}
 nav{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 .nav-in{display:flex;justify-content:space-between;align-items:center;height:60px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--dark);text-decoration:none}
-.logo b{background:var(--primary);color:#fff;padding:2px 8px;border-radius:6px;font-size:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--dark);text-decoration:none;letter-spacing:-0.01em}
+.logo img{height:38px;width:auto;display:block}
 .links{display:flex;gap:22px;align-items:center}
 .links a{color:var(--text);text-decoration:none;font-weight:500;font-size:15px}
 .links a:hover{color:var(--primary)}
@@ -36,30 +36,46 @@ nav{background:var(--card);border-bottom:1px solid var(--border);position:sticky
   .links a:last-child{border:0}
 }
 
-.hero{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:64px 20px 80px;text-align:center}
-.hero-in{max-width:780px;margin:0 auto}
-.badge{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:20px;font-size:14px;margin-bottom:18px}
-.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.2;margin:0 0 16px}
-.hero p{font-size:clamp(16px,3.5vw,19px);opacity:.92;margin:0 0 28px}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;text-align:center}
-.btn-white{background:#fff;color:var(--dark)}
-.btn-line{border-color:rgba(255,255,255,.55);color:#fff}
+/* Ikki ustunli Hero bo'limi */
+.hero{background:linear-gradient(135deg,#f8fafc 0%,#e0ebff 100%);padding:36px 20px 64px;border-bottom:1px solid var(--border)}
+.hero-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:36px}
+.hero-left{flex:1.35;text-align:left}
+.badge{display:inline-block;background:#dbeafe;color:#1e40af;font-weight:700;padding:5px 14px;border-radius:20px;font-size:13px;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,4.5vw,38px);font-weight:800;color:var(--text);line-height:1.22;margin:0 0 14px}
+.hero p{font-size:clamp(15px,2.5vw,17px);color:var(--muted);margin:0 0 22px;max-width:560px}
+.btns{display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;text-align:center;transition:all .2s}
 .btn-blue{background:var(--primary);color:#fff}
 .btn-blue:hover{background:var(--dark)}
+.btn-outline{background:#fff;color:var(--text);border-color:#cbd5e1}
+.btn-outline:hover{background:#f1f5f9;border-color:#94a3b8}
 .btn-off{background:#e2e8f0;color:#64748b;pointer-events:none}
 
-.strip{max-width:1000px;margin:-36px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.strip div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.hero-right{flex:0.65;display:flex;justify-content:center}
+.logo-card{background:#fff;padding:24px 30px;border-radius:22px;border:1px solid var(--border);box-shadow:0 12px 30px rgba(29,78,216,.08);display:flex;align-items:center;justify-content:center}
+.logo-card img{width:205px;max-width:100%;height:auto;display:block}
+
+@media (max-width:780px){
+  .hero{padding:28px 20px 56px}
+  .hero-in{flex-direction:column-reverse;text-align:center;gap:22px}
+  .hero-left{text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .btns{justify-content:center}
+  .logo-card{padding:18px 24px}
+  .logo-card img{width:155px}
+}
+
+.strip{max-width:1000px;margin:-30px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.strip div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05)}
 .strip strong{display:block;color:var(--primary);font-size:18px}
 .strip span{color:var(--muted);font-size:14px}
 
-section.sec{max-width:1100px;margin:64px auto 0;padding:0 20px}
-.head{text-align:center;max-width:640px;margin:0 auto 30px}
+section.sec{max-width:1100px;margin:34px auto 0;padding:0 20px}
+.head{text-align:center;max-width:640px;margin:0 auto 18px}
 .head h2{font-size:clamp(24px,5vw,30px);margin:0 0 8px;color:var(--dark)}
 .head p{margin:0;color:var(--muted)}
 
-.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
 .tags span{background:#fff;border:1px solid var(--border);padding:7px 14px;border-radius:20px;font-size:14px;font-weight:600;color:#334155}
 .syl{max-width:800px;margin:0 auto;display:grid;gap:10px}
 details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px}
@@ -104,7 +120,7 @@ footer a{color:#7dd3fc}
 
 <nav>
   <div class="wrap nav-in">
-    <a href="#" class="logo"><b>RU</b><span id="brand">Raqamli Ustoz</span></a>
+    <a href="#" class="logo"><img src="logo-icon.png" alt="Raqamli Uztoz logotipi"><span id="brand">Raqamli Uztoz</span></a>
     <button class="burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
     <div class="links" id="links">
       <a href="#dastur">Oʻquv dasturi</a>
@@ -117,12 +133,19 @@ footer a{color:#7dd3fc}
 
 <header class="hero">
   <div class="hero-in">
-    <div class="badge" id="badge"></div>
-    <h1>Kompyuter savodxonligini 0 dan amaliy va oson oʻrganing</h1>
-    <p>Klaviatura, Word, Excel, PDF va internet bilan ishlashni videodarslar orqali oʻrganing. Kundalik hujjat ishlari uchun bepul vositalar ham shu yerda.</p>
-    <div class="btns">
-      <a class="btn btn-white" id="heroTg" target="_blank" rel="noopener">Telegram kanalga oʻtish</a>
-      <a class="btn btn-line" href="#vositalar">Bepul vositalar</a>
+    <div class="hero-left">
+      <div class="badge" id="badge">Rasmiy Telegram kanal: @raqamli_uztoz</div>
+      <h1>Kompyuter savodxonligini 0 dan amaliy va oson oʻrganing</h1>
+      <p>Klaviatura, Word, Excel, PDF va internet bilan ishlashni videodarslar orqali oʻrganing. Kundalik hujjat ishlari uchun bepul vositalar ham shu yerda.</p>
+      <div class="btns">
+        <a class="btn btn-blue" id="heroTg" href="https://t.me/raqamli_uztoz" target="_blank" rel="noopener">Telegram kanalga oʻtish</a>
+        <a class="btn btn-outline" href="#vositalar">Bepul vositalar</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="logo-card">
+        <img src="logo.png" alt="Raqamli Uztoz">
+      </div>
     </div>
   </div>
 </header>
@@ -250,9 +273,9 @@ footer a{color:#7dd3fc}
 
 <script>
 const DEFAULT_CONFIG = {
-  brand: "Raqamli Ustoz",
-  channelUser: "@raqamli_ustoz_uz",
-  channelUrl: "https://t.me/raqamli_ustoz_uz",
+  brand: "Raqamli Uztoz",
+  channelUser: "@raqamli_uztoz",
+  channelUrl: "https://t.me/raqamli_uztoz",
   adminTelegram: "",
   phone: "",
   courseOpen: false,
@@ -272,9 +295,12 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 function applyConfig(rawConfig) {
   const C = Object.assign({}, DEFAULT_CONFIG, (rawConfig && typeof rawConfig === "object") ? rawConfig : {});
-  C.brand = String(C.brand || DEFAULT_CONFIG.brand);
-  C.channelUser = String(C.channelUser || DEFAULT_CONFIG.channelUser);
-  C.channelUrl = String(C.channelUrl || DEFAULT_CONFIG.channelUrl);
+  const rawBrand = String(C.brand || "").trim();
+  C.brand = (!rawBrand || rawBrand.toLowerCase() === "raqamli ustoz") ? "Raqamli Uztoz" : rawBrand;
+  const rawUser = String(C.channelUser || "").trim();
+  C.channelUser = (!rawUser || rawUser === "@raqamli_ustoz_uz") ? "@raqamli_uztoz" : rawUser;
+  const rawUrl = String(C.channelUrl || "").trim();
+  C.channelUrl = (!rawUrl || rawUrl.includes("raqamli_ustoz_uz")) ? "https://t.me/raqamli_uztoz" : rawUrl;
   C.adminTelegram = String(C.adminTelegram || "").trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
   C.phone = String(C.phone || "").trim();
   C.courseOpen = Boolean(C.courseOpen);
